@@ -1,0 +1,212 @@
+O Windows PowerShell
+Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+
+Instale o PowerShell mais recente para obter novos recursos e aprimoramentos! https://aka.ms/PSWindows
+
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql> python importar_ganhos_sql.py
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be removed
+  warn(msg)
+Colunas encontradas no Excel:
+Index(['Nome', 'Responsável', 'Data de ganho', 'Forma de pagamento', 'Origem',
+       'Valor R$', 'Coluna6', 'Coluna7', 'Coluna8', 'Coluna9', 'Coluna10'],
+      dtype='object')
+
+Excel lido com sucesso ✅
+
+Prévia dos dados que irão para o SQL:
+                                        nome      responsavel    data_ganho   valor
+0                      CLARIVALDO DE AZEVEDO  Daniel Monteiro  2026-02-03\n   590.0
+1  FERNANDO ANTONIO ALVES DIAS COELHO PESSOA    Vitória Luiza  2026-02-04\n  2070.0
+2                                        NaN              NaN           NaN     NaN
+
+Tipos de dados:
+nome            object
+responsavel     object
+data_ganho      object
+valor          float64
+dtype: object
+Traceback (most recent call last):
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\base.py", line 3309, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 447, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 1264, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 711, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\impl.py", line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 388, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 673, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 899, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 895, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\create.py", line 661, in connect
+    return dialect.connect(*cargs, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+pyodbc.InterfaceError: ('28000', '[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Falha de logon do usuário \'DESKTOP-Q06N12L\\Só Multas\'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Nãoé possível abrir o banco de dados "Automacao_excel" solicitado pelo logon. Falha de logon. (4060); [28000] [Microsoft][ODBCDriver 17 for SQL Server][SQL Server]Falha de logon do usuário \'DESKTOP-Q06N12L\\Só Multas\'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Não é possível abrir o banco de dados "Automacao_excel" solicitado pelo logon. Falha de logon. (4060)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql\importar_ganhos_sql.py", line 64, in <module>
+    df.to_sql(
+    ~~~~~~~~~^
+        "ganhos_agendor",
+        ^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        index=False
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\core\generic.py", line 3087, in to_sql
+    return sql.to_sql(
+           ~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<8 lines>...
+        method=method,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\sql.py", line 841, in to_sql
+    with pandasSQL_builder(con, schema=schema, need_transaction=True) as pandas_sql:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\sql.py", line 906, in pandasSQL_builder
+    return SQLDatabase(con, schema, need_transaction)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\sql.py", line 1636, in __init__
+    con = self.exit_stack.enter_context(con.connect())
+                                        ~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\base.py", line 3285, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\base.py", line 145, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\base.py", line 2448, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\base.py", line 3309, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 447, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 1264, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 711, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\impl.py", line 175, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 388, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 673, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 899, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\pool\base.py", line 895, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\create.py", line 661, in connect
+    return dialect.connect(*cargs, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.InterfaceError: (pyodbc.InterfaceError) ('28000', '[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Falha de logon do usuário \'DESKTOP-Q06N12L\\Só Multas\'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Não é possível abrir o banco de dados "Automacao_excel" solicitado pelo logon. Falha de logon. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Falha de logon do usuário \'DESKTOP-Q06N12L\\Só Multas\'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Não é possível abrir o banco de dados "Automacao_excel" solicitado pelo logon. Falha de logon. (4060)')
+(Background on this error at: https://sqlalche.me/e/20/rvf5)
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql> ^C
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+>> python importar_ganhos_sql.py
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be removed
+  warn(msg)
+Colunas encontradas no Excel:
+Index(['Nome', 'Responsável', 'Data de ganho', 'Forma de pagamento', 'Origem',
+       'Valor R$', 'Coluna6', 'Coluna7', 'Coluna8', 'Coluna9', 'Coluna10'],
+      dtype='object')
+
+Excel lido com sucesso ✅
+
+Prévia dos dados que irão para o SQL:
+                                        nome      responsavel    data_ganho   valor
+0                      CLARIVALDO DE AZEVEDO  Daniel Monteiro  2026-02-03\n   590.0
+1  FERNANDO ANTONIO ALVES DIAS COELHO PESSOA    Vitória Luiza  2026-02-04\n  2070.0
+2                                        NaN              NaN           NaN     NaN
+
+Tipos de dados:
+nome            object
+responsavel     object
+data_ganho      object
+valor          float64
+dtype: object
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\sql.py:1636: SAWarning: Unrecognized server version info '17.0.1000.7'.  Some SQL Server features may not function properly.
+  con = self.exit_stack.enter_context(con.connect())
+
+🎉 Pronto! Dados enviados para o SQL com sucesso.
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql> python importar_ganhos_sql.py
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be removed
+  warn(msg)
+Colunas encontradas:
+Index(['Nome', 'Responsável', 'Data de ganho', 'Forma de pagamento', 'Origem',
+       'Valor R$', 'Coluna6', 'Coluna7', 'Coluna8', 'Coluna9', 'Coluna10'],
+      dtype='object')
+
+Dados que irão para o SQL:
+                                        nome      responsavel     data_ganho   valor
+0                                       NOME      RESPONSÁVEL  DATA DE GANHO     NaN
+1                      CLARIVALDO DE AZEVEDO  Daniel Monteiro     2026-02-03   590.0
+2  FERNANDO ANTONIO ALVES DIAS COELHO PESSOA    Vitória Luiza     2026-02-04  2070.0
+3                                        nan              nan            nan     NaN
+
+Total de registros: 4
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\sql.py:1636: SAWarning: Unrecognized server version info '17.0.1000.7'.  Some SQL Server features may not function properly.
+  con = self.exit_stack.enter_context(con.connect())
+
+🎉 Todos os dados válidos foram enviados para o SQL!
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>

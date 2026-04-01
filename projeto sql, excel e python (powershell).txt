@@ -1,0 +1,135 @@
+O Windows PowerShell
+Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+
+Instale o PowerShell mais recente para obter novos recursos e aprimoramentos! https://aka.ms/PSWindows
+
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql> python importar_ganhos_sql.py
+C:\Program Files\Python313\python.exe: can't open file 'C:\\Users\\Só Multas\\OneDrive\\Área de Trabalho\\Nova pasta\\OneDrive\\Documentos\\automaçãosql\\importar_ganhos_sql.py': [Errno 2] No such file or directory
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql> ^C
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+>>
+>> dir
+
+
+    Diretório: C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---l        04/02/2026     14:04          52910 GANHOS AGENDOR.xlsx
+-a---l        04/02/2026     17:01            575 importar_ganhos_sql.py.py
+
+
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+>> dir
+
+
+    Diretório: C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---l        04/02/2026     14:04          52910 GANHOS AGENDOR.xlsx
+-a---l        04/02/2026     17:01            575 importar_ganhos_sql..py
+
+
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+>> dir
+
+
+    Diretório: C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---l        04/02/2026     14:04          52910 GANHOS AGENDOR.xlsx
+-a---l        04/02/2026     17:01            575 importar_ganhos_sql.py
+
+
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql> python importar_ganhos_sql.py
+Traceback (most recent call last):
+  File "C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql\importar_ganhos_sql.py", line 8, in <module>
+    df = pd.read_excel(caminho_excel, sheet_name="GANHOS AGENDOR")
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\excel\_base.py", line 495, in read_excel
+    io = ExcelFile(
+        io,
+    ...<2 lines>...
+        engine_kwargs=engine_kwargs,
+    )
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\excel\_base.py", line 1550, in __init__
+    ext = inspect_excel_format(
+        content_or_path=path_or_buffer, storage_options=storage_options
+    )
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\excel\_base.py", line 1402, in inspect_excel_format
+    with get_handle(
+         ~~~~~~~~~~^
+        content_or_path, "rb", storage_options=storage_options, is_text=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as handle:
+    ^
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\pandas\io\common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Só Multas\\OneDrive\\Área de Trabalho\\Nova pasta\\OneDrive\\GANHOS AGENDOR.xlsx'
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql> ^C
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+>> dir
+
+
+    Diretório: C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---l        04/02/2026     14:04          52910 GANHOS AGENDOR.xlsx
+-a---l        04/02/2026     17:01            575 importar_ganhos_sql.py
+
+
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql> ^C
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+>> python importar_ganhos_sql.py
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be removed
+  warn(msg)
+                                        Nome      Responsável  Data de ganho  ... Coluna8 Coluna9  Coluna10
+0                                       NOME      RESPONSÁVEL  DATA DE GANHO  ...  GAP M2  GAP M3       P.I
+1                      CLARIVALDO DE AZEVEDO  Daniel Monteiro   2026-02-03\n  ...  140000  196000     90000
+2  FERNANDO ANTONIO ALVES DIAS COELHO PESSOA    Vitória Luiza   2026-02-04\n  ...     NaN     NaN      2660
+3                                        NaN              NaN            NaN  ...     NaN     NaN  0.029556
+
+[4 rows x 11 columns]
+Traceback (most recent call last):
+  File "C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql\importar_ganhos_sql.py", line 14, in <module>
+    df = pd.read_excel(caminho_excel, sheet_name="GANHOS AGENDOR")
+                       ^^^^^^^^^^^^^
+NameError: name 'caminho_excel' is not defined
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
+>> python importar_ganhos_sql.py
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be removed
+  warn(msg)
+Excel lido com sucesso ✅
+                                        Nome      Responsável  Data de ganho  ... Coluna8 Coluna9  Coluna10
+0                                       NOME      RESPONSÁVEL  DATA DE GANHO  ...  GAP M2  GAP M3       P.I
+1                      CLARIVALDO DE AZEVEDO  Daniel Monteiro   2026-02-03\n  ...  140000  196000     90000
+2  FERNANDO ANTONIO ALVES DIAS COELHO PESSOA    Vitória Luiza   2026-02-04\n  ...     NaN     NaN      2660
+3                                        NaN              NaN            NaN  ...     NaN     NaN  0.029556
+
+[4 rows x 11 columns]
+Traceback (most recent call last):
+  File "C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql\importar_ganhos_sql.py", line 12, in <module>
+    engine = create_engine(
+        "mssql+pyodbc://@localhost/Automação_excel?driver=ODBC+Driver+17+for+SQL+Server"
+    )
+  File "<string>", line 2, in create_engine
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\engine\create.py", line 617, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+  File "C:\Users\Só Multas\AppData\Roaming\Python\Python313\site-packages\sqlalchemy\connectors\pyodbc.py", line 58, in import_dbapi
+    return __import__("pyodbc")
+ModuleNotFoundError: No module named 'pyodbc'
+PS C:\Users\Só Multas\OneDrive\Área de Trabalho\Nova pasta\OneDrive\Documentos\automaçãosql>
